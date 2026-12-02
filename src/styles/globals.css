@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+@import './theme.css';
+
+html,
+body {
+  font-family: 'Roboto', sans-serif;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media screen and (max-width: 1023px) {
+  .resume-editor-scale-wrap {
+    transform: none !important;
+    zoom: var(--resume-mobile-zoom, 1);
+    width: 210mm;
+    transition: none;
+  }
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+@media print {
+  body *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important; /* Chrome, Safari, Edge */
+    print-color-adjust: exact !important; /*Firefox*/
+  }
+
+  /* MUI menus/popovers/modals render in a portal under body, so print:hidden on nav does not hide them */
+  .MuiModal-root,
+  .MuiPopover-root,
+  .MuiMenu-root,
+  .MuiBackdrop-root,
+  .MuiSnackbar-root {
+    display: none !important;
+  }
+
+  .resume-view-scale-wrap {
+    zoom: 1 !important;
+  }
+
+  /* Inline preview zoom (transform: scale) must not carry into print — inline styles beat most utilities */
+  .resume-print-scale-wrap {
+    transform: none !important;
+  }
+}
+
+@page {
+  size: A4 !important;
+  margin: 0 !important;
+}
+
+/* One A4 page with the same content boundary in preview and print. */
+.resume-pages {
+  width: 210mm;
+  margin: 0 auto;
+}
+.resume-a4-page {
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 1px 6px #0002;
+  margin-bottom: 20px;
+}
+.resume-page-content {
+  width: 100%;
+  height: 100%;
+  display: flow-root;
+}
+@media print {
+  .resume-a4-page {
+    margin: 0;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  .resume-print-scale-wrap {
+    transition: none !important;
+  }
+}
